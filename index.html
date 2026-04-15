@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResearchEdge – From Protocol to Publication</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --cream: #f8f4ee;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --teal: #1a5f6e;
+  --teal-dark: #0d3d49;
+  --teal-light: #2a8fa3;
+  --white: #ffffff;
+  --soft: #f0ebe2;
+  --muted: #6b6b6b;
+  --border: rgba(201,168,76,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 5%;
+  background: rgba(248,244,238,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--teal-dark);
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--ink);
+  font-size: 0.88rem; font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  background: var(--teal-dark);
+  color: var(--white) !important;
+  padding: 0.55rem 1.3rem;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--teal) !important; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 6rem 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 55%; height: 100%;
+  background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-light) 100%);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index: 0;
+}
+.hero-left { position: relative; z-index: 1; padding-right: 4rem; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--gold-light); color: var(--teal-dark);
+  padding: 0.35rem 1rem; border-radius: 50px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero-eyebrow::before { content: '◆'; font-size: 0.55rem; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--teal-dark);
+  margin-bottom: 1.2rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+}
+.hero-sub {
+  font-size: 1.05rem; color: var(--muted);
+  line-height: 1.75; margin-bottom: 0.8rem;
+  font-weight: 400;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 2.2rem;
+}
+.hero-tag {
+  background: var(--soft); border: 1px solid var(--border);
+  color: var(--teal-dark); padding: 0.3rem 0.85rem;
+  border-radius: 50px; font-size: 0.8rem; font-weight: 500;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 1rem 2.2rem;
+  border-radius: 50px;
+  font-size: 1rem; font-weight: 700;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.5); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent;
+  border: 2px solid var(--teal-dark);
+  color: var(--teal-dark);
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--teal-dark); color: var(--white); }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding-left: 3rem;
+}
+.hero-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  color: var(--white);
+  width: 100%;
+  max-width: 360px;
+}
+.hero-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; margin-bottom: 1.2rem;
+}
+.hero-stat-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1.2rem;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 1rem; text-align: center;
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; color: var(--gold-light);
+}
+.hero-stat-label { font-size: 0.78rem; opacity: 0.8; margin-top: 0.2rem; }
+.hero-pill {
+  display: flex; align-items: center; gap: 0.7rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px; padding: 0.6rem 1rem;
+  font-size: 0.85rem; margin-bottom: 0.6rem;
+}
+.hero-pill-icon { font-size: 1.1rem; }
+
+/* ── SECTION SHARED ── */
+section { padding: 6rem 5%; }
+.section-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.15;
+  color: var(--teal-dark); margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 560px; }
+
+/* ── ABOUT ── */
+.about { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-checks { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+.about-check {
+  display: flex; align-items: flex-start; gap: 0.9rem;
+  padding: 1rem 1.2rem;
+  background: var(--soft); border-radius: 12px;
+  border-left: 3px solid var(--gold);
+}
+.about-check-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.about-check-text strong { display: block; font-weight: 600; margin-bottom: 0.2rem; color: var(--teal-dark); }
+.about-check-text span { font-size: 0.9rem; color: var(--muted); }
+.about-visual {
+  position: relative;
+}
+.about-big-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--teal-dark);
+  border-left: 4px solid var(--gold);
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+}
+.about-philosophy {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  color: var(--white); border-radius: 20px; padding: 2rem;
+}
+.about-philosophy p { line-height: 1.7; opacity: 0.9; }
+.about-philosophy strong { color: var(--gold-light); }
+
+/* ── SERVICES ── */
+.services { background: var(--cream); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.service-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(13,61,73,0.12); border-color: var(--gold); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.2rem;
+}
+.service-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem; color: var(--gold); font-weight: 700;
+  letter-spacing: 1px; margin-bottom: 0.4rem;
+}
+.service-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem; color: var(--teal-dark);
+  margin-bottom: 0.9rem;
+}
+.service-items { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.service-items li {
+  font-size: 0.88rem; color: var(--muted);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.service-items li::before { content: '→'; color: var(--gold); font-weight: 700; }
+.service-card.featured {
+  background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+  border-color: transparent;
+  color: var(--white);
+}
+.service-card.featured .service-icon { background: rgba(255,255,255,0.15); }
+.service-card.featured .service-num { color: var(--gold-light); }
+.service-card.featured .service-name { color: var(--white); }
+.service-card.featured .service-items li { color: rgba(255,255,255,0.8); }
+.service-card.featured .service-items li::before { color: var(--gold-light); }
+
+/* ── WHY US ── */
+.why { background: var(--teal-dark); color: var(--white); }
+.why .section-title { color: var(--white); }
+.why .section-sub { color: rgba(255,255,255,0.7); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.why-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px; padding: 1.8rem;
+  transition: background 0.3s;
+}
+.why-card:hover { background: rgba(255,255,255,0.12); }
+.why-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.why-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--gold-light); }
+.why-card p { font-size: 0.88rem; line-height: 1.6; opacity: 0.8; }
+
+/* ── PROCESS ── */
+.process { background: var(--soft); }
+.process-steps {
+  display: flex; gap: 0; margin-top: 3rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute; top: 32px; left: 5%; right: 5%;
+  height: 2px; background: var(--border);
+  z-index: 0;
+}
+.process-step {
+  flex: 1; text-align: center; padding: 0 1rem;
+  position: relative; z-index: 1;
+}
+.step-num {
+  width: 64px; height: 64px;
+  background: var(--white);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 900; color: var(--teal-dark);
+}
+.step-title { font-weight: 700; color: var(--teal-dark); margin-bottom: 0.4rem; }
+.step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── PRICING ── */
+.pricing { background: var(--white); }
+.pricing-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.price-card {
+  border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem 2rem;
+  text-align: center; transition: transform 0.3s;
+}
+.price-card:hover { transform: translateY(-4px); }
+.price-card.highlighted {
+  background: linear-gradient(160deg, var(--teal-dark), var(--teal));
+  border-color: transparent; color: var(--white);
+  transform: scale(1.04);
+}
+.price-badge {
+  display: inline-block;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 0.2rem 0.8rem;
+  border-radius: 50px; margin-bottom: 1rem;
+}
+.price-tier {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--teal-dark); margin-bottom: 0.4rem;
+}
+.price-card.highlighted .price-tier { color: var(--white); }
+.price-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+.price-card.highlighted .price-desc { color: rgba(255,255,255,0.75); }
+.price-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+.price-features li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem; display: flex; align-items: center; gap: 0.6rem;
+}
+.price-card.highlighted .price-features li { border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+.price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+.price-cta {
+  display: block; text-align: center; text-decoration: none;
+  padding: 0.9rem; border-radius: 50px;
+  font-weight: 700; font-size: 0.95rem;
+  background: var(--gold); color: var(--ink);
+  transition: opacity 0.2s;
+}
+.price-cta:hover { opacity: 0.85; }
+.price-card.highlighted .price-cta { background: var(--white); color: var(--teal-dark); }
+
+/* ── LIFETIME OFFER ── */
+.lifetime {
+  background: linear-gradient(135deg, #0d3d49 0%, #1a5f6e 50%, #2a8fa3 100%);
+  color: var(--white); text-align: center; padding: 5rem 5%;
+}
+.lifetime .section-title { color: var(--white); }
+.lifetime-badge {
+  display: inline-block;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.9rem; font-weight: 700; padding: 0.5rem 1.5rem;
+  border-radius: 50px; margin-bottom: 1.5rem;
+}
+.lifetime-perks {
+  display: flex; justify-content: center; gap: 2rem;
+  flex-wrap: wrap; margin-top: 2.5rem;
+}
+.lifetime-perk {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px; padding: 1.5rem 2rem;
+  min-width: 200px; text-align: center;
+}
+.lifetime-perk-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+.lifetime-perk strong { display: block; font-weight: 700; margin-bottom: 0.3rem; color: var(--gold-light); }
+.lifetime-perk span { font-size: 0.85rem; opacity: 0.8; }
+.lifetime-counter {
+  margin-top: 2rem;
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  background: rgba(255,255,255,0.1); border-radius: 50px;
+  padding: 0.6rem 1.5rem; font-size: 0.9rem;
+}
+.counter-dot { width: 10px; height: 10px; background: #4cff8f; border-radius: 50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+/* ── CONTACT ── */
+.contact { background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.contact-channels { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+.contact-channel {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.2rem 1.5rem; border-radius: 16px;
+  text-decoration: none; color: var(--ink);
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.contact-channel:hover { transform: translateX(6px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--gold); }
+.channel-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.channel-icon.whatsapp { background: #e7f9ef; }
+.channel-icon.email { background: #e8edf9; }
+.channel-icon.call { background: #fef3e2; }
+.channel-icon.instagram { background: #fce8f3; }
+.channel-info strong { display: block; font-weight: 700; color: var(--teal-dark); margin-bottom: 0.15rem; }
+.channel-info span { font-size: 0.85rem; color: var(--muted); }
+.contact-form-wrap {
+  background: var(--white); border-radius: 24px; padding: 2.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(13,61,73,0.06);
+}
+.contact-form-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--teal-dark); margin-bottom: 1.5rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  color: var(--teal-dark); margin-bottom: 0.4rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  background: var(--cream); color: var(--ink);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--teal); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; padding: 1rem;
+  background: var(--teal-dark); color: var(--white);
+  border: none; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: background 0.2s;
+}
+.form-submit:hover { background: var(--teal); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.7);
+  padding: 3rem 5% 2rem;
+  text-align: center;
+}
+footer .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: var(--white); margin-bottom: 0.8rem;
+}
+footer .footer-logo span { color: var(--gold); }
+footer .footer-tagline { font-style: italic; margin-bottom: 1.5rem; opacity: 0.7; }
+footer .footer-copy { font-size: 0.82rem; opacity: 0.5; margin-top: 1.5rem; }
+
+/* ── FLOATING CONTACT BAR ── */
+.float-bar {
+  position: fixed; bottom: 2rem; right: 2rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  z-index: 90;
+}
+.float-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.float-btn:hover { transform: scale(1.12); box-shadow: 0 6px 24px rgba(0,0,0,0.28); }
+.float-btn.wa { background: #25D366; }
+.float-btn.call { background: var(--gold); }
+.float-btn.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+/* ── POPUP ── */
+.popup-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,61,73,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.popup-overlay.active { display: flex; }
+.popup {
+  background: var(--white);
+  border-radius: 28px;
+  width: min(520px, 92vw);
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative;
+  text-align: center;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0.85) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.popup-close {
+  position: absolute; top: 1rem; right: 1.2rem;
+  background: none; border: none; font-size: 1.5rem;
+  cursor: pointer; color: var(--muted);
+  line-height: 1;
+}
+.popup-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.popup h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; color: var(--teal-dark); margin-bottom: 0.6rem;
+}
+.popup p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 2rem; }
+.popup-actions {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.popup-action {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 1rem; border-radius: 12px;
+  text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  justify-content: center; transition: opacity 0.2s;
+}
+.popup-action:hover { opacity: 0.85; }
+.popup-action.wa { background: #25D366; color: var(--white); }
+.popup-action.em { background: var(--teal-dark); color: var(--white); }
+.popup-action.call { background: var(--gold); color: var(--ink); }
+.popup-action.ig { background: linear-gradient(135deg, #f09433, #dc2743, #bc1888); color: var(--white); }
+.popup-dismiss {
+  font-size: 0.82rem; color: var(--muted); cursor: pointer;
+  background: none; border: none; text-decoration: underline;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero::before { display: none; }
+  .hero-right { display: none; }
+  .hero-left { padding-right: 0; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .process-steps { flex-direction: column; gap: 2rem; }
+  .process-steps::before { display: none; }
+  .pricing-cards { grid-template-columns: 1fr; }
+  .price-card.highlighted { transform: none; }
+  .nav-links { display: none; }
+  .popup-actions { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Research<span>Edge</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Academic Research Consultancy</div>
+    <h1>From <em>Idea</em> to<br>Publication —<br>We Build Your<br>Research Journey</h1>
+    <p class="hero-sub">Protocol • Thesis • Dissertation • Biostatistics • Publication Support</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Medical Research</span>
+      <span class="hero-tag">Biostatistics</span>
+      <span class="hero-tag">SPSS / R / Excel</span>
+      <span class="hero-tag">Vancouver Style</span>
+      <span class="hero-tag">Pan India Online</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">👉 Start Your Journey Today</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Your Research Dashboard</div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Scholars Guided</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Approval Rate</div>
+        </div>
+      </div>
+      <div class="hero-pill"><span class="hero-pill-icon">📝</span>Protocol Development</div>
+      <div class="hero-pill"><span class="hero-pill-icon">📊</span>Biostatistics & Analysis</div>
+      <div class="hero-pill"><span class="hero-pill-icon">📚</span>Thesis & Dissertation</div>
+      <div class="hero-pill"><span class="hero-pill-icon">🎓</span>1:1 Concept Sessions</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">We Don't Just Do<br>Your Work — We<br><em>Grow Researchers</em></h2>
+      <p class="section-sub">We are a dedicated academic support platform for medical, paramedical, and research scholars who want more than completed work — they want clarity, confidence, and competence.</p>
+      <div class="about-checks">
+        <div class="about-check">
+          <div class="about-check-icon">✔</div>
+          <div class="about-check-text">
+            <strong>Complete Your Research</strong>
+            <span>End-to-end support from topic selection to submission</span>
+          </div>
+        </div>
+        <div class="about-check">
+          <div class="about-check-icon">🧠</div>
+          <div class="about-check-text">
+            <strong>Make You Understand</strong>
+            <span>Every decision explained — you know your own thesis</span>
+          </div>
+        </div>
+        <div class="about-check">
+          <div class="about-check-icon">🚀</div>
+          <div class="about-check-text">
+            <strong>Empower Future Publishing</strong>
+            <span>Lifelong skills to conduct and publish independently</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-big-quote">
+        "Your thesis should not just be submitted — it should be understood."
+      </div>
+      <div class="about-philosophy">
+        <p>Our unique approach goes beyond doing your work.<br><br>
+        We work <strong>with you</strong>, ensuring you understand every step — so you're not just submitting research, but growing as a researcher who can publish independently in the future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Comprehensive<br><em>Research Services</em></h2>
+  <p class="section-sub">From your first research question to your first published article — we're with you at every milestone.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="service-num">01</div>
+      <div class="service-name">Research Protocol Development</div>
+      <ul class="service-items">
+        <li>Topic finalization & refinement</li>
+        <li>Research question framing</li>
+        <li>Objectives & hypothesis</li>
+        <li>Study design selection</li>
+        <li>Ethical committee formatting</li>
+      </ul>
+    </div>
+    <div class="service-card featured">
+      <div class="service-icon">📊</div>
+      <div class="service-num">02</div>
+      <div class="service-name">Biostatistics & Data Analysis</div>
+      <ul class="service-items">
+        <li>Sample size calculation</li>
+        <li>Data entry & cleaning</li>
+        <li>SPSS / Excel / R guidance</li>
+        <li>Statistical tests (basic to advanced)</li>
+        <li>Interpretation in simple language</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📚</div>
+      <div class="service-num">03</div>
+      <div class="service-name">Thesis & Dissertation Writing</div>
+      <ul class="service-items">
+        <li>Complete chapter-wise drafting</li>
+        <li>Literature review (Vancouver style)</li>
+        <li>Results & discussion</li>
+        <li>Tables, graphs & charts</li>
+        <li>University formatting</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <div class="service-num">04</div>
+      <div class="service-name">Literature Review & Referencing</div>
+      <ul class="service-items">
+        <li>Systematic & narrative reviews</li>
+        <li>PubMed / Google Scholar evidence</li>
+        <li>Vancouver style referencing</li>
+        <li>Plagiarism-free writing</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📑</div>
+      <div class="service-num">05</div>
+      <div class="service-name">Article Writing & Publication</div>
+      <ul class="service-items">
+        <li>Manuscript writing</li>
+        <li>Journal selection guidance</li>
+        <li>Plagiarism reduction</li>
+        <li>Reviewer comment handling</li>
+        <li>End-to-end submission support</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-num">06</div>
+      <div class="service-name">Concept Clarity Sessions</div>
+      <ul class="service-items">
+        <li>1:1 explanation sessions</li>
+        <li>Doubt-solving & Q&A</li>
+        <li>"What & Why" approach</li>
+        <li>Biostatistics simplified</li>
+        <li>Methodology made easy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-label">Our Difference</div>
+  <h2 class="section-title">Why Scholars<br>Choose <em>ResearchEdge</em></h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon">🎯</div>
+      <h3>Work + Learning Together</h3>
+      <p>We don't just complete tasks — we teach you alongside so you understand every decision made in your research.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🧑‍⚕️</div>
+      <h3>Medical Expertise</h3>
+      <p>Deep domain knowledge in medical & paramedical research ensures clinically relevant, methodologically sound outputs.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🔒</div>
+      <h3>Ethical & Plagiarism-Free</h3>
+      <p>All work is original, properly referenced, and follows strict academic integrity standards throughout.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">♾️</div>
+      <h3>Lifetime Academic Support</h3>
+      <p>Our relationship doesn't end at submission. We're your long-term research partners for future publications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Your Journey in<br><em>5 Simple Steps</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-title">Connect With Us</div>
+      <div class="step-desc">Reach out via WhatsApp, email, or call. Tell us about your research needs.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-title">Discuss Requirements</div>
+      <div class="step-desc">We understand your topic, timeline, university guidelines, and scope.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-title">Customized Plan</div>
+      <div class="step-desc">You receive a transparent plan with clear pricing — no hidden costs.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-title">Work + Explanation</div>
+      <div class="step-desc">Deliverables are built side-by-side with explanation sessions for full clarity.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">5</div>
+      <div class="step-title">Submit & Grow</div>
+      <div class="step-desc">Final submission + lifetime guidance for your future publications.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Flexible Pricing</div>
+  <h2 class="section-title">Transparent,<br><em>Customized Pricing</em></h2>
+  <p class="section-sub">No fixed packages — pricing is tailored to your specific needs, complexity, and timeline.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="price-tier">Protocol</div>
+      <div class="price-desc">Research proposal & ethics committee ready documents</div>
+      <ul class="price-features">
+        <li>Topic finalization</li>
+        <li>Research question & objectives</li>
+        <li>Methodology design</li>
+        <li>Ethics committee formatting</li>
+        <li>1 revision round</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get a Quote →</a>
+    </div>
+    <div class="price-card highlighted">
+      <div class="price-badge">⭐ Most Popular</div>
+      <div class="price-tier">Full Thesis</div>
+      <div class="price-desc">Complete thesis from introduction to discussion with analysis</div>
+      <ul class="price-features">
+        <li>All protocol services</li>
+        <li>Literature review (Vancouver)</li>
+        <li>Biostatistics & analysis</li>
+        <li>Results & discussion</li>
+        <li>University formatting</li>
+        <li>Lifetime guidance access</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get a Quote →</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Publication</div>
+      <div class="price-desc">Manuscript writing to journal submission support</div>
+      <ul class="price-features">
+        <li>Manuscript writing</li>
+        <li>Journal selection</li>
+        <li>Plagiarism reduction</li>
+        <li>Reviewer responses</li>
+        <li>End-to-end submission</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get a Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIFETIME OFFER -->
+<section class="lifetime">
+  <div class="lifetime-badge">🎁 Exclusive Lifetime Offer</div>
+  <h2 class="section-title">Once You Connect,<br>You're <em>Always Supported</em></h2>
+  <p style="color:rgba(255,255,255,0.75); max-width:540px; margin:0 auto; line-height:1.75;">
+    Our relationship doesn't end at submission. We believe in building long-term academic partnerships that empower you to publish independently for life.
+  </p>
+  <div class="lifetime-perks">
+    <div class="lifetime-perk">
+      <div class="lifetime-perk-icon">♾️</div>
+      <strong>Lifetime Guidance</strong>
+      <span>Free support for all future research</span>
+    </div>
+    <div class="lifetime-perk">
+      <div class="lifetime-perk-icon">📰</div>
+      <strong>Publication Help</strong>
+      <span>Assistance with additional articles</span>
+    </div>
+    <div class="lifetime-perk">
+      <div class="lifetime-perk-icon">🤝</div>
+      <strong>Expert Mentorship</strong>
+      <span>Continuous academic mentoring</span>
+    </div>
+    <div class="lifetime-perk">
+      <div class="lifetime-perk-icon">👥</div>
+      <strong>Community Access</strong>
+      <span>Peer researcher network</span>
+    </div>
+  </div>
+  <div class="lifetime-counter">
+    <span class="counter-dot"></span>
+    <strong style="color:var(--gold-light)">Limited:</strong> First 100 members get lifetime access — slots filling fast!
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Turn Your<br>Research Into a<br><em>Success Story</em></h2>
+      <p class="section-sub">Reach out through any channel — we're available pan India for online support.</p>
+      <div class="contact-channels">
+        <a href="https://wa.me/919999999999" target="_blank" class="contact-channel">
+          <div class="channel-icon whatsapp">💬</div>
+          <div class="channel-info">
+            <strong>WhatsApp Us</strong>
+            <span>Quick response within minutes</span>
+          </div>
+        </a>
+        <a href="mailto:contact@researchedge.in" class="contact-channel">
+          <div class="channel-icon email">📧</div>
+          <div class="channel-info">
+            <strong>Email Us</strong>
+            <span>contact@researchedge.in</span>
+          </div>
+        </a>
+        <a href="tel:+919999999999" class="contact-channel">
+          <div class="channel-icon call">📞</div>
+          <div class="channel-info">
+            <strong>Direct Call</strong>
+            <span>Available Mon–Sat, 9AM–8PM</span>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/researchedge" target="_blank" class="contact-channel">
+          <div class="channel-icon instagram">📸</div>
+          <div class="channel-info">
+            <strong>Follow on Instagram</strong>
+            <span>@researchedge — tips, updates & more</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Dr. / Mr. / Ms. Your Name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+91 00000 00000">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Research Protocol Development</option>
+          <option>Biostatistics & Data Analysis</option>
+          <option>Thesis & Dissertation Writing</option>
+          <option>Literature Review & Referencing</option>
+          <option>Article Writing & Publication</option>
+          <option>Concept Clarity Sessions</option>
+          <option>Full Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Research</label>
+        <textarea placeholder="Topic, timeline, university, specific requirements..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! We will contact you within 2 hours. 🎓')">Send Message & Start Your Journey →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Research<span>Edge</span></div>
+  <div class="footer-tagline">"Serving Knowledge, Shaping Researchers."</div>
+  <p>📍 Available Pan India · Online Support · Medical & Academic Experts</p>
+  <div class="footer-copy">© 2025 ResearchEdge Academic Consultancy. All rights reserved.</div>
+</footer>
+
+<!-- FLOATING CONTACT BUTTONS -->
+<div class="float-bar">
+  <a href="https://wa.me/919999999999" target="_blank" class="float-btn wa" title="WhatsApp">💬</a>
+  <a href="tel:+919999999999" class="float-btn call" title="Call Us">📞</a>
+  <a href="https://www.instagram.com/researchedge" target="_blank" class="float-btn ig" title="Instagram">📸</a>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-icon">🎓</div>
+    <h2>Ready to Begin?</h2>
+    <p>Don't let your research stall. Our experts are available right now to help you complete your thesis, protocol, or publication — with full clarity at every step.</p>
+    <div class="popup-actions">
+      <a href="https://wa.me/919999999999" target="_blank" class="popup-action wa">💬 WhatsApp</a>
+      <a href="mailto:contact@researchedge.in" class="popup-action em">📧 Email Us</a>
+      <a href="tel:+919999999999" class="popup-action call">📞 Call Now</a>
+      <a href="https://www.instagram.com/researchedge" target="_blank" class="popup-action ig">📸 Instagram</a>
+    </div>
+    <button class="popup-dismiss" onclick="closePopup()">Maybe later</button>
+  </div>
+</div>
+
+<script>
+  function openPopup() {
+    document.getElementById('popup').classList.add('active');
+  }
+  function closePopup() {
+    document.getElementById('popup').classList.remove('active');
+    schedulePopup();
+  }
+  function schedulePopup() {
+    setTimeout(openPopup, 3 * 60 * 1000); // 3 minutes
+  }
+
+  // Show first popup after 3 minutes
+  schedulePopup();
+
+  // Close popup on overlay click
+  document.getElementById('popup').addEventListener('click', function(e) {
+    if (e.target === this) closePopup();
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .process-step, .price-card, .contact-channel, .lifetime-perk').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
